@@ -1,0 +1,102 @@
+:root {
+  --bg-main: #070b14;
+  --bg-surface: rgba(15, 23, 42, 0.78);
+  --bg-card: rgba(19, 27, 46, 0.76);
+  --border-glass: rgba(148, 163, 184, 0.16);
+  --accent-indigo: #6366f1;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+}
+
+body {
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+.dark body,
+html.dark {
+  background-color: var(--bg-main);
+  color: #f1f5f9;
+}
+
+/* Bento & Glassmorphism */
+.bento-glass {
+  background: linear-gradient(145deg, rgba(19, 27, 46, 0.88), rgba(11, 16, 32, 0.82));
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html:not(.dark) .bento-glass {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+.glass-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Pulsing Today Ring */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75); }
+  70% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+.today-cell {
+  animation: pulse-ring 2s infinite;
+}
+
+/* Life Grid Cell Transitions */
+.life-cell {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, border-color 0.14s ease;
+}
+.life-cell:hover {
+  transform: scale(1.38);
+  z-index: 20;
+}
+
+/* Overview animations */
+@keyframes ov-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ov-fade-o {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ov-growy {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes ov-growx {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.ov-fade { animation: ov-fade 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ov-fade-o { animation: ov-fade-o 0.3s ease both; }
+.ov-bar { transform-origin: bottom; animation: ov-growy 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ov-hbar { transform-origin: left; animation: ov-growx 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ov-ring { transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-fade, .ov-fade-o, .ov-bar, .ov-hbar { animation: none; }
+  .ov-ring { transition: none; }
+}
